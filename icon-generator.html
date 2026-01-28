@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jira Grooming Helper - Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            background: #f4f5f7;
+        }
+        h1 {
+            color: #172B4D;
+            margin-bottom: 20px;
+        }
+        .icon-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        #appIcon {
+            display: block;
+            border: 1px solid #ddd;
+        }
+        .instructions {
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .instructions h2 {
+            color: #0052CC;
+            margin-top: 0;
+        }
+        .instructions ol {
+            line-height: 1.8;
+        }
+        .button {
+            background: #0052CC;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 10px 5px;
+        }
+        .button:hover {
+            background: #0747A6;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jira Grooming Helper App Icon</h1>
+
+    <div class="icon-container">
+        <canvas id="appIcon" width="512" height="512"></canvas>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <button class="button" onclick="downloadIcon()">Download as PNG</button>
+        <button class="button" onclick="changeColor('#00875A')">Green (Default)</button>
+        <button class="button" onclick="changeColor('#0052CC')">Blue</button>
+        <button class="button" onclick="changeColor('#5243AA')">Purple</button>
+    </div>
+
+    <div class="instructions">
+        <h2>How to Use This Icon</h2>
+        <ol>
+            <li><strong>Download:</strong> Click "Download as PNG" button above</li>
+            <li><strong>Size:</strong> The icon is already 512x512px (required for Atlassian Marketplace)</li>
+            <li><strong>Upload to Marketplace:</strong> Use this PNG in your app listing</li>
+            <li><strong>Customize:</strong> Click color buttons to try different themes</li>
+        </ol>
+
+        <h2>Alternative: Use Online Tools</h2>
+        <ul>
+            <li><strong>Canva:</strong> <a href="https://www.canva.com" target="_blank">canva.com</a> - Create custom icon with templates</li>
+            <li><strong>Figma:</strong> <a href="https://www.figma.com" target="_blank">figma.com</a> - Professional design tool</li>
+            <li><strong>SVG to PNG:</strong> <a href="https://cloudconvert.com/svg-to-png" target="_blank">cloudconvert.com</a> - Convert the icon.svg file</li>
+        </ul>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('appIcon');
+        const ctx = canvas.getContext('2d');
+        let currentColor = '#00875A';
+
+        function drawIcon(color) {
+            currentColor = color;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, 512, 512);
+
+            // Background circle
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(256, 256, 240, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Chat bubble
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.beginPath();
+            ctx.roundRect(160, 140, 240, 180, 40);
+            ctx.fill();
+
+            // Chat bubble tail
+            ctx.beginPath();
+            ctx.moveTo(240, 320);
+            ctx.lineTo(240, 360);
+            ctx.lineTo(280, 320);
+            ctx.closePath();
+            ctx.fill();
+
+            // Checkmark
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 24;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(220, 250);
+            ctx.lineTo(260, 290);
+            ctx.lineTo(340, 200);
+            ctx.stroke();
+
+            // People dots (collaboration indicator)
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.beginPath();
+            ctx.arc(200, 420, 30, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(280, 420, 30, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(360, 420, 30, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function changeColor(color) {
+            drawIcon(color);
+        }
+
+        function downloadIcon() {
+            const link = document.createElement('a');
+            link.download = 'jira-grooming-helper-icon-512x512.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Draw initial icon
+        drawIcon(currentColor);
+    </script>
+</body>
+</html>

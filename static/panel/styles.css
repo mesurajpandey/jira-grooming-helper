@@ -1,0 +1,75 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    padding: 10px;
+    margin: 0;
+}
+
+.record-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    width: 100%;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.record-button .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.success {
+    background-color: #00875A;
+    color: white;
+}
+
+.success:hover {
+    background-color: #006644;
+}
+
+.danger {
+    background-color: #DE350B;
+    color: white;
+}
+
+.danger:hover {
+    background-color: #BF2600;
+}
+
+.disabled {
+    background-color: #DFE1E6;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.status {
+    padding: 8px;
+    border-radius: 3px;
+    margin: 10px 0;
+    font-size: 12px;
+}
+
+.status-info {
+    background-color: #DEEBFF;
+    color: #0747A6;
+}
+
+.status-error {
+    background-color: #FFEBE6;
+    color: #DE350B;
+}
+
+.status-success {
+    background-color: #E3FCEF;
+    color: #006644;
+}
+
+.hidden {
+    display: none;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grooming Helper Settings</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <div>Loading...</div>
+    </div>
+
+    <div id="root">
+        <div class="container">
+            <h2>Configure Webhook Settings</h2>
+            <p class="description">Set up the webhook URL to receive grooming session notifications.</p>
+
+            <div class="form-group">
+                <label for="webhookUrl">Webhook URL *</label>
+                <input
+                    type="text"
+                    id="webhookUrl"
+                    placeholder="https://your-webhook-endpoint.com/grooming"
+                    class="input-field"
+                />
+                <div class="help-text">
+                    This URL will receive POST requests when grooming sessions start and stop.
+                </div>
+            </div>
+
+            <button id="saveBtn" class="save-button">Save Settings</button>
+
+            <div id="statusMessage" class="status-message hidden"></div>
+
+            <div class="info-box">
+                <div class="info-title">Webhook Payload Format:</div>
+                <pre class="code-block">{
+  "action": "start | stop",
+  "issueKey": "PROJECT-123",
+  "message": "start PROJECT-123 grooming",
+  "timestamp": "2024-01-01T12:00:00.000Z"
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="./config-bundle.js"></script>
+</body>
+</html>

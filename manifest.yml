@@ -1,0 +1,65 @@
+modules:
+  jira:issueGlance:
+    - key: grooming-helper-glance
+      resource: main-v2
+      resolver:
+        function: resolver
+      title: Grooming
+      label: Grooming
+      icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg
+
+  jira:adminPage:
+    - key: grooming-helper-config
+      resource: config-v2
+      resolver:
+        function: resolver
+      title: Grooming Helper Settings
+      icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg
+
+  webtrigger:
+    - key: get-issue-context
+      function: get-issue-context-fn
+    - key: send-groom-message
+      function: send-groom-message-fn
+    - key: process-audio
+      function: process-audio-fn
+    - key: get-settings
+      function: get-settings-fn
+    - key: save-settings
+      function: save-settings-fn
+
+  function:
+    - key: resolver
+      handler: resolver.handler
+    - key: get-issue-context-fn
+      handler: resolver.getIssueContextWeb
+    - key: send-groom-message-fn
+      handler: resolver.sendGroomMessageWeb
+    - key: process-audio-fn
+      handler: resolver.processAudioWeb
+    - key: get-settings-fn
+      handler: resolver.getSettingsWeb
+    - key: save-settings-fn
+      handler: resolver.saveSettingsWeb
+
+app:
+  runtime:
+    name: nodejs20.x
+  id: ari:cloud:ecosystem::app/1cf82ada-2748-484d-b288-d5635a1bee6d
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - "*.powerplatform.com"
+        - "*.webhook.office.com"
+
+resources:
+  - key: main-v2
+    path: static/panel
+  - key: config-v2
+    path: static/config
